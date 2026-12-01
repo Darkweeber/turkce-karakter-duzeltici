@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türkçe Karakter Düzeltici — Ã§ Ä± ÅŸ sorununa son</title>
+  <meta name="description" content="HBYS, Excel ve veritabanı çıktılarındaki bozuk Türkçe karakterleri (Ã§, Ä±, ÅŸ, ý, þ, ð) tarayıcıda düzelten ücretsiz araç. Veriler bilgisayarınızdan çıkmaz.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='19' font-weight='700' fill='white' text-anchor='middle'%3E%C5%9F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="kap">
+      <h1>Türkçe Karakter Düzeltici</h1>
+      <p>
+        <span class="bozuk">Ã§alÄ±ÅŸma</span> → <span class="duzgun">çalışma</span>.
+        HBYS, Excel ve veritabanı çıktılarındaki bozuk Türkçe karakterleri saniyeler içinde düzeltin.
+      </p>
+      <p class="gizlilik">🔒 Tüm işlemler tarayıcınızda yapılır; metin ve dosyalarınız hiçbir yere gönderilmez.</p>
+    </div>
+  </header>
+
+  <main class="kap">
+    <div class="sekmeler" role="tablist">
+      <button class="sekme etkin" role="tab" aria-selected="true" aria-controls="metin-paneli" id="metin-sekmesi" type="button">Metin</button>
+      <button class="sekme" role="tab" aria-selected="false" aria-controls="dosya-paneli" id="dosya-sekmesi" type="button">Dosya</button>
+    </div>
+
+    <!-- METİN -->
+    <section id="metin-paneli" role="tabpanel" aria-labelledby="metin-sekmesi">
+      <div class="secenekler">
+        <label><input type="checkbox" id="sec-eski-ansi" checked> Eski Windows karakterleri (ý þ ð Ý Þ Ð)</label>
+        <label><input type="checkbox" id="sec-html"> HTML varlıkları (&amp;ccedil; &amp;#305;)</label>
+        <button id="ornek" class="dugme ikincil kucuk" type="button">Örnek metin</button>
+      </div>
+
+      <div class="ikili">
+        <div class="alan">
+          <div class="alan-ust">
+            <label for="girdi">Bozuk metin</label>
+            <button id="temizle" class="dugme-metin" type="button">Temizle</button>
+          </div>
+          <textarea id="girdi" spellcheck="false" placeholder="Bozuk metni buraya yapıştırın… (ör. GÃ¼ncel hasta listesi)"></textarea>
+        </div>
+        <div class="alan">
+          <div class="alan-ust">
+            <label for="cikti">Düzeltilmiş metin</label>
+            <button id="kopyala" class="dugme kucuk" type="button">Kopyala</button>
+          </div>
+          <textarea id="cikti" spellcheck="false" readonly></textarea>
+        </div>
+      </div>
+
+      <p id="rapor" class="rapor" aria-live="polite"></p>
+
+      <div class="araclar">
+        <span class="araclar-baslik">Düzeltilmiş metne uygula:</span>
+        <button class="dugme ikincil kucuk" data-arac="buyuk" type="button">BÜYÜK HARF</button>
+        <button class="dugme ikincil kucuk" data-arac="kucuk" type="button">küçük harf</button>
+        <button class="dugme ikincil kucuk" data-arac="baslik" type="button">Başlık Düzeni</button>
+        <button class="dugme ikincil kucuk" data-arac="ascii" type="button">ASCII (SMS)</button>
+        <button class="dugme ikincil kucuk" data-arac="slug" type="button">dosya-adi</button>
+      </div>
+    </section>
+
+    <!-- DOSYA -->
+    <section id="dosya-paneli" role="tabpanel" aria-labelledby="dosya-sekmesi" hidden>
+      <label id="birakma-alani" class="birakma-alani" for="dosya-girdisi">
+        <input id="dosya-girdisi" type="file" accept=".txt,.csv,.tsv,.sql,.json,.xml,.html,.htm,.log,.ini,.md,text/*">
+        <strong>Dosyayı buraya sürükleyin</strong> ya da seçmek için tıklayın
+        <span>.txt .csv .sql .json .xml .html .log — en fazla 25 MB</span>
+      </label>
+
+      <div id="dosya-sonucu" class="dosya-sonucu" hidden>
+        <dl class="bilgi">
+          <div><dt>Dosya</dt><dd id="dosya-adi"></dd></div>
+          <div><dt>Algılanan kodlama</dt><dd id="dosya-kodlama"></dd></div>
+          <div><dt>Düzeltilen</dt><dd id="dosya-rapor"></dd></div>
+        </dl>
+        <div class="dosya-islemleri">
+          <label><input type="checkbox" id="bom-ekle" checked> Excel için UTF-8 BOM ekle</label>
+          <button id="indir" class="dugme" type="button">Düzeltilmiş dosyayı indir</button>
+        </div>
+        <label class="onizleme-baslik" for="onizleme">Ön izleme (ilk 3.000 karakter)</label>
+        <textarea id="onizleme" readonly spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="nasil">
+      <h2>Bu karakterler neden bozuluyor?</h2>
+      <div class="kartlar">
+        <article>
+          <h3><code>Ã§ Ä± ÅŸ ÄŸ Ä°</code></h3>
+          <p>UTF-8 kaydedilmiş metin, Windows-1254/1252 (ANSI) olarak açılmış. En sık görülen durum: Excel'de açılan CSV, eski bir rapor aracı ya da yanlış ayarlı bir veritabanı bağlantısı.</p>
+        </article>
+        <article>
+          <h3><code>ý þ ð Ý Þ Ð</code></h3>
+          <p>Türkçe Windows (1254) ile kaydedilmiş metin, Batı Avrupa (1252 / ISO-8859-1) olarak okunmuş. Eski web siteleri ve veritabanlarında yaygındır.</p>
+        </article>
+        <article>
+          <h3><code>�</code> ya da <code>?</code></h3>
+          <p>Karakter tamamen kaybolmuş; metinden geri getirilemez. Asıl dosyayı <em>Dosya</em> sekmesinden yükleyin — doğru kodlama otomatik algılanır.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="kap">
+      Açık kaynak · <a href="https://github.com/Darkweeber/turkce-karakter-duzeltici">GitHub</a> · Berat Çağlar
+    </div>
+  </footer>
+
+  <script src="js/duzeltici.js"></script>
+  <script src="js/arayuz.js"></script>
+</body>
+</html>

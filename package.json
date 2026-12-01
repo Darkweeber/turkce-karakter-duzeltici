@@ -1,0 +1,13 @@
+{
+  "name": "turkce-karakter-duzeltici",
+  "version": "1.0.0",
+  "description": "Bozuk Türkçe karakterleri (Ã§, Ä±, ÅŸ, ý, þ, ð) düzelten tarayıcı aracı",
+  "private": true,
+  "license": "MIT",
+  "author": "Berat Çağlar",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=18" }
+}
