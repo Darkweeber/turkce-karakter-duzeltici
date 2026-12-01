@@ -49,8 +49,10 @@ test('bilinen bozuk örnekler', () => {
 });
 
 test('iki kez bozulmuş metni de düzeltir', () => {
-  const ikiKez = boz(boz('çalışma ağacı', 'windows-1252'), 'windows-1252');
-  assert.equal(D.duzelt(ikiKez).metin, 'çalışma ağacı');
+  for (const kodlama of ['windows-1252', 'windows-1254', 'latin1']) {
+    const ikiKez = boz(boz('çalışma ağacı “Ş”', kodlama), kodlama);
+    assert.equal(D.duzelt(ikiKez).metin, 'çalışma ağacı “Ş”', kodlama);
+  }
 });
 
 test('düzgün Türkçe metne dokunmaz', () => {

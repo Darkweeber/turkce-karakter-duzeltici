@@ -34,7 +34,7 @@
 
   /** Düzeltme sonucu ortaya çıkan karakterin gerçekçi olup olmadığı (yanlış pozitifleri önler). */
   function makul(kod) {
-    return (kod >= 0xA0 && kod <= 0x17F) ||   // Latin-1 Ek + Latin Genişletilmiş-A (tüm Türkçe harfler)
+    return (kod >= 0x80 && kod <= 0x17F) ||   // C1 (iki kez bozulmada ara adım) + Latin-1 Ek + Latin Genişletilmiş-A
       (kod >= 0x2010 && kod <= 0x205E) ||      // tire, tırnak, üç nokta...
       kod === 0x20AC || kod === 0x20BA ||      // € ₺
       kod === 0x2122 ||                        // ™
